@@ -1,0 +1,2687 @@
+{
+  "practices": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required. Stable practice ID."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(160)",
+      "description": "Required. Practice display name."
+    },
+    {
+      "name": "timezone",
+      "type": "VARCHAR(64)",
+      "description": "Required. IANA time zone selected for the practice; do not hard-code one time zone for all tenants."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required. active / suspended / archived."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. System timestamp."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. Last change timestamp."
+    },
+    {
+      "name": "reminder_window_days",
+      "type": "INTEGER NOT NULL DEFAULT 3",
+      "description": "Practice-level display preference for the \u201cDue soon\u201d window. Measured in calendar days; 3 is the proposed default. A value of 0 disables the advance \u201cDue soon\u201d window but does not suppress due-today or overdue states. This is not a contractual time period. Validate within an agreed range (proposed 0-30)."
+    }
+  ],
+  "user_profiles": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required. Same UUID as auth provider subject; no password stored here."
+    },
+    {
+      "name": "email",
+      "type": "VARCHAR(254)",
+      "description": "Required. Account email."
+    },
+    {
+      "name": "display_name",
+      "type": "VARCHAR(160)",
+      "description": "Required. User display name."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required. active / invited / disabled."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "practice_memberships": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "practice_id",
+      "type": "UUID FK",
+      "description": "Required. Practice."
+    },
+    {
+      "name": "user_id",
+      "type": "UUID FK",
+      "description": "Required. User profile."
+    },
+    {
+      "name": "role",
+      "type": "VARCHAR(30)",
+      "description": "Required. practice_admin / project_manager / team_member."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required. invited / active / suspended / removed."
+    },
+    {
+      "name": "joined_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Optional until invitation accepted."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "projects": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "practice_id",
+      "type": "UUID FK",
+      "description": "Required. Owning practice."
+    },
+    {
+      "name": "project_number",
+      "type": "VARCHAR(40)",
+      "description": "Required. Unique within practice."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(200)",
+      "description": "Required."
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "description": "Optional."
+    },
+    {
+      "name": "location_text",
+      "type": "VARCHAR(240)",
+      "description": "Optional."
+    },
+    {
+      "name": "jurisdiction",
+      "type": "VARCHAR(80)",
+      "description": "Required for holiday/date rules where applicable."
+    },
+    {
+      "name": "timezone",
+      "type": "VARCHAR(64)",
+      "description": "Required. Project timezone."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required. active / on_hold / completed / archived."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required. User."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "project_memberships": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "practice_membership_id",
+      "type": "UUID FK",
+      "description": "Required. Must belong to same practice as project."
+    },
+    {
+      "name": "access_level",
+      "type": "VARCHAR(20)",
+      "description": "Required. view / edit / manage."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "project_parties": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "party_role",
+      "type": "VARCHAR(40)",
+      "description": "Required. principal / client / contractor / superintendent / architect / consultant / supplier / authority / other."
+    },
+    {
+      "name": "organisation_name",
+      "type": "VARCHAR(200)",
+      "description": "Required."
+    },
+    {
+      "name": "contact_name",
+      "type": "VARCHAR(160)",
+      "description": "Optional."
+    },
+    {
+      "name": "email",
+      "type": "VARCHAR(254)",
+      "description": "Optional."
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR(40)",
+      "description": "Optional."
+    },
+    {
+      "name": "is_active",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "project_records": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "record_type",
+      "type": "VARCHAR(30)",
+      "description": "Required. contract / variation / eot / progress_claim / cost_invoice."
+    },
+    {
+      "name": "reference",
+      "type": "VARCHAR(60)",
+      "description": "Required. Human-readable reference, e.g. VO-014."
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR(240)",
+      "description": "Required."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "archived_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Optional; prefer archive to delete."
+    }
+  ],
+  "documents": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK nullable",
+      "description": "Optional. Null for project-level document; otherwise same project as parent record."
+    },
+    {
+      "name": "document_type",
+      "type": "VARCHAR(40)",
+      "description": "Required. contract / amendment / variation_submission / eot_submission / claim / invoice / correspondence / certificate / drawing / other."
+    },
+    {
+      "name": "file_name",
+      "type": "VARCHAR(255)",
+      "description": "Required. Original filename."
+    },
+    {
+      "name": "storage_key",
+      "type": "TEXT",
+      "description": "Required. Private storage object key, not public URL."
+    },
+    {
+      "name": "mime_type",
+      "type": "VARCHAR(120)",
+      "description": "Required."
+    },
+    {
+      "name": "size_bytes",
+      "type": "BIGINT",
+      "description": "Required."
+    },
+    {
+      "name": "sha256_checksum",
+      "type": "CHAR(64)",
+      "description": "Required. File-integrity check."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required; starts at 1. New upload creates a new document row."
+    },
+    {
+      "name": "uploaded_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "uploaded_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "metadata",
+      "type": "JSONB",
+      "description": "Optional non-core file metadata."
+    }
+  ],
+  "record_events": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "event_type",
+      "type": "VARCHAR(50)",
+      "description": "Required controlled event code."
+    },
+    {
+      "name": "occurred_on",
+      "type": "DATE",
+      "description": "Required. Local project date the event actually occurred; can be back-entered."
+    },
+    {
+      "name": "occurred_time",
+      "type": "TIME nullable",
+      "description": "Optional local time where known; project timezone supplies context."
+    },
+    {
+      "name": "recorded_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. Server timestamp when entered."
+    },
+    {
+      "name": "actor_user_id",
+      "type": "UUID FK",
+      "description": "Required. User who entered / performed the event."
+    },
+    {
+      "name": "stakeholder_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional. External party associated with event."
+    },
+    {
+      "name": "document_id",
+      "type": "UUID FK nullable",
+      "description": "Optional source email / letter / certificate attached to this specific event."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "description": "Optional."
+    },
+    {
+      "name": "event_metadata",
+      "type": "JSONB",
+      "description": "Optional. Small structured context."
+    },
+    {
+      "name": "idempotency_key",
+      "type": "VARCHAR(120)",
+      "description": "Optional for command retry protection."
+    }
+  ],
+  "process_actions": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK nullable",
+      "description": "Optional for project-level actions."
+    },
+    {
+      "name": "programme_milestone_id",
+      "type": "UUID FK nullable",
+      "description": "Optional link to programme_milestones in the same project. Supports project-level preparation / follow-up actions that are not attached to a contract project_record. Required when due_date_kind=programme."
+    },
+    {
+      "name": "source_event_id",
+      "type": "UUID FK nullable",
+      "description": "Optional event that created the action."
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR(240)",
+      "description": "Required plain-language action."
+    },
+    {
+      "name": "action_type",
+      "type": "VARCHAR(40)",
+      "description": "Required controlled code. MVP values: review / assess / respond / approve / instruct / certify / pay_due / report / follow_up / confirm / other."
+    },
+    {
+      "name": "due_date_kind",
+      "type": "VARCHAR(24) nullable",
+      "description": "Required when due_date is populated; null when no due date is set. Controlled values: contractual / internal_target / programme / payment_due / manual_confirmed. This classification is separate from action_type and status."
+    },
+    {
+      "name": "owner_user_id",
+      "type": "UUID FK nullable",
+      "description": "Internal person accountable for following up. Every open action should have one owner; null is allowed only as a visible unassigned exception."
+    },
+    {
+      "name": "response_expected_from_party_id",
+      "type": "UUID FK nullable",
+      "description": "External stakeholder expected to respond; separate from the internal owner."
+    },
+    {
+      "name": "raised_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "due_date",
+      "type": "DATE nullable",
+      "description": "Optional local project deadline date; do not store a date-only deadline as UTC midnight."
+    },
+    {
+      "name": "due_time",
+      "type": "TIME nullable",
+      "description": "Optional deadline time if the contract / rule specifies one."
+    },
+    {
+      "name": "due_rule_snapshot",
+      "type": "JSONB",
+      "description": "Optional immutable snapshot when a due date is calculated or confirmed. For rule-derived deadlines preserve rule ID / version, rule code, trigger event type and source date, duration / unit, day type, start convention, rollover, cutoff time, project timezone, selected calendar ID / version, clause and source-document evidence, calculated date / time and calculation-engine version. Manual-confirmed dates preserve confirmation event, actor and reason. Never silently recalculate an existing action."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(24)",
+      "description": "Required. not_started / in_progress / awaiting_response / completed / cancelled. This is action progress, not the derived due state."
+    },
+    {
+      "name": "priority",
+      "type": "VARCHAR(12)",
+      "description": "Required. low / normal / high."
+    },
+    {
+      "name": "completed_by_user_id",
+      "type": "UUID FK nullable",
+      "description": "User who actually completed / closed the action. Required when status=completed; set in the same transaction as completed_at and completion_outcome."
+    },
+    {
+      "name": "completed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Optional until completed; required when status=completed."
+    },
+    {
+      "name": "completion_outcome",
+      "type": "TEXT nullable",
+      "description": "Optional while open; capture the outcome when completed where relevant."
+    },
+    {
+      "name": "creation_source",
+      "type": "VARCHAR(24) NOT NULL DEFAULT user_created",
+      "description": "Controlled values: system_generated / user_created / imported. Identifies why the action exists; do not infer this from created_by."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "audit_events": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "practice_id",
+      "type": "UUID FK",
+      "description": "Required tenant scope."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK nullable",
+      "description": "Project scope when relevant."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK nullable",
+      "description": "Optional shared record link."
+    },
+    {
+      "name": "entity_table",
+      "type": "VARCHAR(80)",
+      "description": "Required table / entity name."
+    },
+    {
+      "name": "entity_id",
+      "type": "UUID",
+      "description": "Required entity identifier."
+    },
+    {
+      "name": "action_type",
+      "type": "VARCHAR(30)",
+      "description": "Required insert / update / archive / correction / approve / reverse."
+    },
+    {
+      "name": "before_data",
+      "type": "JSONB nullable",
+      "description": "Previous snapshot of changed business fields."
+    },
+    {
+      "name": "after_data",
+      "type": "JSONB nullable",
+      "description": "New snapshot."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Required for consequential corrections / reversals."
+    },
+    {
+      "name": "actor_user_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "recorded_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "request_id",
+      "type": "UUID nullable",
+      "description": "Groups related writes in one user command / transaction."
+    }
+  ],
+  "contracts": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required; unique in MVP."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required unique parent, record_type=contract."
+    },
+    {
+      "name": "contract_type",
+      "type": "VARCHAR(20)",
+      "description": "Required AS4000 / AS2124."
+    },
+    {
+      "name": "edition",
+      "type": "VARCHAR(80)",
+      "description": "Optional form edition / publication year."
+    },
+    {
+      "name": "contract_number",
+      "type": "VARCHAR(80)",
+      "description": "Optional."
+    },
+    {
+      "name": "contract_date",
+      "type": "DATE nullable",
+      "description": "Date of contract."
+    },
+    {
+      "name": "executed_date",
+      "type": "DATE nullable",
+      "description": "Date execution completed."
+    },
+    {
+      "name": "site_possession_date",
+      "type": "DATE nullable",
+      "description": "Confirmed possession date."
+    },
+    {
+      "name": "original_pc_date",
+      "type": "DATE nullable",
+      "description": "Original Date for Practical Completion; immutable."
+    },
+    {
+      "name": "original_sum_source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required source amount as entered / extracted."
+    },
+    {
+      "name": "original_sum_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required exclusive / inclusive / no_gst / mixed / unknown."
+    },
+    {
+      "name": "original_sum_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required normalised control amount."
+    },
+    {
+      "name": "original_sum_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required tax component; may be zero."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required; AUD default."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required draft / executed / completed / archived."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "contract_rules": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "rule_code",
+      "type": "VARCHAR(60)",
+      "description": "Required controlled key, e.g. vo_adjustment_trigger / retention_rate / retention_cap_basis / eot_day_method / assessment_period."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "rule_value",
+      "type": "JSONB",
+      "description": "Required JSONB payload validated against a versioned schema for its rule_code. For deadline rules: trigger_event_type, trigger_date_basis, duration, duration_unit, day_type, start_convention, rollover_rule, calendar_selection (project_default or explicit), optional calendar_id, optional cutoff_time and any rule-specific parameters. Clause and source evidence remain in the relational fields below. Non-deadline calculation rules use their own typed schema."
+    },
+    {
+      "name": "unit",
+      "type": "VARCHAR(30)",
+      "description": "Optional days / percent / AUD / date / enum."
+    },
+    {
+      "name": "calculation_basis",
+      "type": "VARCHAR(80)",
+      "description": "Optional formula basis / trigger context."
+    },
+    {
+      "name": "clause_reference",
+      "type": "VARCHAR(120)",
+      "description": "Optional clause / special condition reference."
+    },
+    {
+      "name": "source_document_id",
+      "type": "UUID FK nullable",
+      "description": "Optional supporting source."
+    },
+    {
+      "name": "source_page",
+      "type": "INTEGER nullable",
+      "description": "Optional page locator."
+    },
+    {
+      "name": "confirmation_status",
+      "type": "VARCHAR(16)",
+      "description": "Required suggested / confirmed / rejected / superseded."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK nullable",
+      "description": "User confirmation."
+    },
+    {
+      "name": "confirmed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Confirmation timestamp."
+    },
+    {
+      "name": "effective_from",
+      "type": "DATE nullable",
+      "description": "Optional effective date."
+    },
+    {
+      "name": "effective_to",
+      "type": "DATE nullable",
+      "description": "Optional supersession end date."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "document_extraction_runs": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "document_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "extraction_type",
+      "type": "VARCHAR(40)",
+      "description": "Required. contract_particulars initially."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required queued / running / review_required / confirmed / failed / cancelled."
+    },
+    {
+      "name": "provider_name",
+      "type": "VARCHAR(80)",
+      "description": "Optional AI provider."
+    },
+    {
+      "name": "model_version",
+      "type": "VARCHAR(100)",
+      "description": "Optional model version."
+    },
+    {
+      "name": "started_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "completed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "error_message",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    }
+  ],
+  "document_extraction_fields": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "extraction_run_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "field_key",
+      "type": "VARCHAR(80)",
+      "description": "Required."
+    },
+    {
+      "name": "extracted_value",
+      "type": "JSONB",
+      "description": "Required candidate value."
+    },
+    {
+      "name": "confidence",
+      "type": "NUMERIC(5,4) nullable",
+      "description": "Optional 0-1 confidence score."
+    },
+    {
+      "name": "page_number",
+      "type": "INTEGER nullable",
+      "description": "Optional source page."
+    },
+    {
+      "name": "evidence_text",
+      "type": "TEXT nullable",
+      "description": "Optional supporting excerpt / locator."
+    },
+    {
+      "name": "review_status",
+      "type": "VARCHAR(16)",
+      "description": "Required pending / confirmed / corrected / rejected."
+    },
+    {
+      "name": "confirmed_value",
+      "type": "JSONB nullable",
+      "description": "Value accepted by user; can differ from extraction."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK nullable",
+      "description": "User."
+    },
+    {
+      "name": "confirmed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Timestamp."
+    }
+  ],
+  "variations": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required unique parent, record_type=variation."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_by_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional submitting party."
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_total_source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required original stated total."
+    },
+    {
+      "name": "submitted_total_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_total_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required normalised header total."
+    },
+    {
+      "name": "submitted_total_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required tax component."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "variation_items": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "variation_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "line_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "description": "Required."
+    },
+    {
+      "name": "quantity",
+      "type": "NUMERIC(18,4) nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "unit",
+      "type": "VARCHAR(30) nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "rate_ex_gst",
+      "type": "NUMERIC(18,4) nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "sign",
+      "type": "SMALLINT",
+      "description": "Required +1 addition / -1 omission or credit."
+    },
+    {
+      "name": "submitted_source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed, normalised amount."
+    },
+    {
+      "name": "submitted_gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "cost_category",
+      "type": "VARCHAR(60) nullable",
+      "description": "Optional labour / material / plant / other etc."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "variation_item_assessments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "variation_item_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_base_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed amount before margin."
+    },
+    {
+      "name": "recommended_base_amount_ex_gst",
+      "type": "NUMERIC(18,2) nullable",
+      "description": "Optional recommended base amount."
+    },
+    {
+      "name": "margin_applies",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "margin_rate_percent",
+      "type": "NUMERIC(9,4)",
+      "description": "Required; zero if margin off."
+    },
+    {
+      "name": "assessor_user_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "assessment_notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required draft / completed / superseded."
+    }
+  ],
+  "variation_item_decisions": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "variation_item_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessment_id",
+      "type": "UUID FK nullable",
+      "description": "Optional assessment version supporting decision."
+    },
+    {
+      "name": "decision_type",
+      "type": "VARCHAR(24)",
+      "description": "Required approved / part_approved / rejected / deferred / withdrawn."
+    },
+    {
+      "name": "approved_base_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required; zero for no approval."
+    },
+    {
+      "name": "margin_applies",
+      "type": "BOOLEAN",
+      "description": "Required; snapshot of margin treatment at decision."
+    },
+    {
+      "name": "margin_rate_percent",
+      "type": "NUMERIC(9,4)",
+      "description": "Required."
+    },
+    {
+      "name": "decision_maker_party_id",
+      "type": "UUID FK nullable",
+      "description": "External Principal / authorised party if applicable."
+    },
+    {
+      "name": "decision_maker_user_id",
+      "type": "UUID FK nullable",
+      "description": "Internal authorised user if applicable."
+    },
+    {
+      "name": "decision_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required actual decision date."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Optional or required by workflow."
+    },
+    {
+      "name": "record_event_id",
+      "type": "UUID FK",
+      "description": "Required corresponding recorded decision event."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "contract_adjustments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "variation_decision_id",
+      "type": "UUID FK nullable",
+      "description": "Required for variation posting; unique when present."
+    },
+    {
+      "name": "adjustment_type",
+      "type": "VARCHAR(24)",
+      "description": "Required variation / reversal / manual_correction."
+    },
+    {
+      "name": "base_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed base."
+    },
+    {
+      "name": "margin_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed margin."
+    },
+    {
+      "name": "adjustment_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed adjustment incl. margin."
+    },
+    {
+      "name": "gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "trigger_event_id",
+      "type": "UUID FK",
+      "description": "Required event satisfying configured contract trigger."
+    },
+    {
+      "name": "effective_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "reversal_of_adjustment_id",
+      "type": "UUID FK nullable",
+      "description": "Optional original entry reversed."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Required for reversal / manual correction."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "calculation_snapshot",
+      "type": "JSONB",
+      "description": "Required for a posted entry. Immutable snapshot of contract-rule version references, source / calculation basis, approved base, margin toggle and rate, GST treatment, rounding policy, calculation engine version and posted result."
+    }
+  ],
+  "eots": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required unique parent, record_type=eot."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "cause",
+      "type": "VARCHAR(80)",
+      "description": "Required delay cause category."
+    },
+    {
+      "name": "delay_event_date",
+      "type": "DATE nullable",
+      "description": "Optional event date."
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "description": "Required particulars."
+    },
+    {
+      "name": "claimed_days",
+      "type": "NUMERIC(8,2)",
+      "description": "Required."
+    },
+    {
+      "name": "claimed_day_basis",
+      "type": "VARCHAR(20)",
+      "description": "Required calendar / business / contract_defined / date_override."
+    },
+    {
+      "name": "associated_cost_flag",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "claimed_cost_ex_gst",
+      "type": "NUMERIC(18,2) nullable",
+      "description": "Optional linked cost claim; not automatically a Contract Sum adjustment."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "eot_assessments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "eot_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_days",
+      "type": "NUMERIC(8,2)",
+      "description": "Required."
+    },
+    {
+      "name": "recommended_days",
+      "type": "NUMERIC(8,2) nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "assessor_user_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required draft / completed / superseded."
+    }
+  ],
+  "eot_determinations": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "eot_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessment_id",
+      "type": "UUID FK nullable",
+      "description": "Optional assessment supporting determination."
+    },
+    {
+      "name": "outcome",
+      "type": "VARCHAR(24)",
+      "description": "Required approved / part_approved / rejected / no_extension / other."
+    },
+    {
+      "name": "determined_days",
+      "type": "NUMERIC(8,2)",
+      "description": "Required; zero for no extension."
+    },
+    {
+      "name": "date_method",
+      "type": "VARCHAR(30)",
+      "description": "Required calendar_days / business_days / confirmed_date_override / other_confirmed."
+    },
+    {
+      "name": "override_pc_date",
+      "type": "DATE nullable",
+      "description": "Required for date override method."
+    },
+    {
+      "name": "decision_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "decision_maker_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional external decision maker."
+    },
+    {
+      "name": "decision_maker_user_id",
+      "type": "UUID FK nullable",
+      "description": "Optional internal authorised user."
+    },
+    {
+      "name": "record_event_id",
+      "type": "UUID FK",
+      "description": "Required event."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "pc_adjustments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "eot_determination_id",
+      "type": "UUID FK nullable",
+      "description": "Required for adjustment_type=eot_determination; null for reversal or manual_correction. Unique when present."
+    },
+    {
+      "name": "days_granted",
+      "type": "NUMERIC(8,2)",
+      "description": "Required; may be zero for date override."
+    },
+    {
+      "name": "calculation_method",
+      "type": "VARCHAR(30)",
+      "description": "Required calendar_days / business_days / confirmed_date_override / reversal / manual_correction."
+    },
+    {
+      "name": "previous_pc_date",
+      "type": "DATE",
+      "description": "Required snapshot."
+    },
+    {
+      "name": "resulting_pc_date",
+      "type": "DATE",
+      "description": "Required confirmed result."
+    },
+    {
+      "name": "effective_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "record_event_id",
+      "type": "UUID FK",
+      "description": "Required trigger / determination event."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK",
+      "description": "Required user confirmation."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "adjustment_type",
+      "type": "VARCHAR(24)",
+      "description": "Required eot_determination / reversal / manual_correction. Controls the source-reference and reason constraints."
+    },
+    {
+      "name": "reversal_of_pc_adjustment_id",
+      "type": "UUID FK nullable",
+      "description": "Required only for adjustment_type=reversal; references an earlier PC adjustment in the same contract. Unique when present so one entry is not reversed twice."
+    },
+    {
+      "name": "posted_sequence",
+      "type": "BIGINT",
+      "description": "Required; assigned transactionally and unique within contract. Current PC date is the resulting_pc_date on the highest valid posted_sequence."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Required for reversal and manual_correction; describes the correction basis. Optional for an ordinary EOT determination where the determination record contains the reasons."
+    },
+    {
+      "name": "calculation_snapshot",
+      "type": "JSONB",
+      "description": "Required immutable snapshot of date method, rule versions, input date, day count or override, calculation engine version and confirmed resulting date."
+    }
+  ],
+  "progress_claims": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required unique parent, record_type=progress_claim."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "claim_number",
+      "type": "VARCHAR(60)",
+      "description": "Required."
+    },
+    {
+      "name": "period_start",
+      "type": "DATE",
+      "description": "Required."
+    },
+    {
+      "name": "period_end",
+      "type": "DATE",
+      "description": "Required."
+    },
+    {
+      "name": "claim_basis",
+      "type": "VARCHAR(24)",
+      "description": "Required current_period / cumulative_to_date."
+    },
+    {
+      "name": "source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required as submitted."
+    },
+    {
+      "name": "source_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required normalised source amount."
+    },
+    {
+      "name": "submitted_gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "normalised_current_period_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required; prevents cumulative source values being double counted."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "claim_assessments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "progress_claim_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_work_value_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "other_deductions_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required default 0."
+    },
+    {
+      "name": "assessor_user_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required draft / completed / superseded."
+    }
+  ],
+  "payment_certificates": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "progress_claim_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "certificate_number",
+      "type": "VARCHAR(60)",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required draft / issued / superseded / void."
+    },
+    {
+      "name": "certified_work_value_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required current-period certified work before retention."
+    },
+    {
+      "name": "gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "retention_withheld_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "other_deductions_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "net_amount_payable",
+      "type": "NUMERIC(18,2)",
+      "description": "Required calculated snapshot."
+    },
+    {
+      "name": "issued_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Required when issued."
+    },
+    {
+      "name": "payment_due_date",
+      "type": "DATE nullable",
+      "description": "Optional configured local payment due date."
+    },
+    {
+      "name": "actual_payment_date",
+      "type": "DATE nullable",
+      "description": "Optional; not required for MVP."
+    },
+    {
+      "name": "issued_by",
+      "type": "UUID FK nullable",
+      "description": "Optional until issued."
+    },
+    {
+      "name": "supersedes_certificate_id",
+      "type": "UUID FK nullable",
+      "description": "Optional previous version."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "claim_assessment_id",
+      "type": "UUID FK",
+      "description": "Required; identifies the exact completed claim_assessments version used to prepare this certificate. Immutable after issue."
+    },
+    {
+      "name": "calculation_snapshot",
+      "type": "JSONB",
+      "description": "Required when issued; preserves the assessment basis, contract-rule references, GST treatment, retention rate / cap basis / remaining cap, deductions, rounding policy, calculation engine version and issued result."
+    }
+  ],
+  "retention_transactions": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "payment_certificate_id",
+      "type": "UUID FK nullable",
+      "description": "Optional source certificate for withholding."
+    },
+    {
+      "name": "entry_type",
+      "type": "VARCHAR(20)",
+      "description": "Required withholding / release / reversal / correction."
+    },
+    {
+      "name": "signed_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required positive to withhold, negative to release; corrections may be signed."
+    },
+    {
+      "name": "occurred_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Required for correction / manual release where appropriate."
+    },
+    {
+      "name": "record_event_id",
+      "type": "UUID FK nullable",
+      "description": "Optional event."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "reverses_transaction_id",
+      "type": "UUID FK nullable",
+      "description": "Optional self-reference to the retention transaction being reversed. Unique when present; used for certificate replacement and explicit corrections."
+    },
+    {
+      "name": "idempotency_key",
+      "type": "VARCHAR(120)",
+      "description": "Required unique command/source key. Prevents duplicate withholding, release, reversal or correction postings on retries."
+    },
+    {
+      "name": "calculation_snapshot",
+      "type": "JSONB",
+      "description": "Required immutable snapshot of certificate version or release authority, retention basis, rate, cap basis and cap amount, available cap / held balance, GST basis where relevant, rounding and signed result."
+    }
+  ],
+  "project_budgets": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required unique; one baseline in MVP."
+    },
+    {
+      "name": "source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required amount entered / confirmed."
+    },
+    {
+      "name": "source_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required."
+    },
+    {
+      "name": "original_budget_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required normalised baseline."
+    },
+    {
+      "name": "gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required."
+    },
+    {
+      "name": "baseline_date",
+      "type": "DATE",
+      "description": "Required."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "budget_revisions": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_budget_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "revision_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "change_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed change."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT",
+      "description": "Required."
+    },
+    {
+      "name": "authority_reference",
+      "type": "VARCHAR(120) nullable",
+      "description": "Optional approval / grant variation reference."
+    },
+    {
+      "name": "authorised_by_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional authorising client party."
+    },
+    {
+      "name": "authorised_by_user_id",
+      "type": "UUID FK nullable",
+      "description": "Optional user recording / confirming authority."
+    },
+    {
+      "name": "authorised_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "budget_revision_allocations": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "budget_revision_id",
+      "type": "UUID FK",
+      "description": "Required authorised budget revision."
+    },
+    {
+      "name": "project_cost_item_id",
+      "type": "UUID FK",
+      "description": "Required cost item receiving a signed allocation change."
+    },
+    {
+      "name": "allocation_change_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required signed change; positive increases the allocation, negative reduces it."
+    },
+    {
+      "name": "reason",
+      "type": "TEXT nullable",
+      "description": "Optional allocation rationale."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "budget_categories": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "category_code",
+      "type": "VARCHAR(40)",
+      "description": "Required."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(100)",
+      "description": "Required."
+    },
+    {
+      "name": "category_type",
+      "type": "VARCHAR(30)",
+      "description": "Required head_contract / consultant / supplier / authority_fee / contingency / client_direct / other."
+    },
+    {
+      "name": "is_system_category",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "display_order",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "project_cost_items": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "budget_category_id",
+      "type": "UUID FK",
+      "description": "Required same project."
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR(240)",
+      "description": "Required."
+    },
+    {
+      "name": "budget_allocation_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required baseline allocation."
+    },
+    {
+      "name": "linked_contract_id",
+      "type": "UUID FK nullable",
+      "description": "Optional; used only for the head-contract line."
+    },
+    {
+      "name": "supplier_or_consultant_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional project party."
+    },
+    {
+      "name": "progress_method",
+      "type": "VARCHAR(24)",
+      "description": "Required percentage / milestone / manual / not_tracked."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required active / closed / archived."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "cost_commitments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_cost_item_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "commitment_reference",
+      "type": "VARCHAR(80) nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR(240)",
+      "description": "Required."
+    },
+    {
+      "name": "supplier_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "committed_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required current authorised commitment amount ex-GST. Changes are allowed only through an audited update that records before_data, after_data, reason, actor and time in audit_events. The current value is used in commitment calculations; historical values remain recoverable from the audit trail."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required."
+    },
+    {
+      "name": "effective_date",
+      "type": "DATE nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required proposed / active / varied / closed / cancelled."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "cost_invoices": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required unique parent, record_type=cost_invoice."
+    },
+    {
+      "name": "project_cost_item_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "cost_commitment_id",
+      "type": "UUID FK nullable",
+      "description": "Optional if invoice draws against a commitment."
+    },
+    {
+      "name": "invoice_reference",
+      "type": "VARCHAR(80)",
+      "description": "Required."
+    },
+    {
+      "name": "invoice_date",
+      "type": "DATE nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "supplier_party_id",
+      "type": "UUID FK nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "source_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "submitted_gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "invoice_assessments": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "cost_invoice_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "approved_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required; zero until approved."
+    },
+    {
+      "name": "gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "decision_status",
+      "type": "VARCHAR(20)",
+      "description": "Required pending / approved / part_approved / rejected."
+    },
+    {
+      "name": "assessor_user_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "assessed_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "cost_forecast_periods": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_cost_item_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "forecast_month",
+      "type": "DATE",
+      "description": "Required first day of month."
+    },
+    {
+      "name": "forecast_type",
+      "type": "VARCHAR(20)",
+      "description": "Required committed / uncommitted."
+    },
+    {
+      "name": "cost_commitment_id",
+      "type": "UUID FK nullable",
+      "description": "Required for committed profile; null for uncommitted."
+    },
+    {
+      "name": "forecast_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER",
+      "description": "Required."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "contract_id",
+      "type": "UUID FK nullable",
+      "description": "Required for a committed forecast row attached to the head-contract cost item; null for external commitment and uncommitted rows. Must match project_cost_items.linked_contract_id."
+    }
+  ],
+  "lookahead_scenarios": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(120)",
+      "description": "Required."
+    },
+    {
+      "name": "is_default",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "lookahead_scenario_items": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "scenario_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "variation_item_id",
+      "type": "UUID FK",
+      "description": "Required; item must belong to same project."
+    },
+    {
+      "name": "is_included",
+      "type": "BOOLEAN",
+      "description": "Required."
+    },
+    {
+      "name": "amount_basis",
+      "type": "VARCHAR(20)",
+      "description": "Required submitted / assessed / recommended / custom."
+    },
+    {
+      "name": "custom_amount_ex_gst",
+      "type": "NUMERIC(18,2) nullable",
+      "description": "Required only for custom basis."
+    },
+    {
+      "name": "margin_applies",
+      "type": "BOOLEAN nullable",
+      "description": "Optional scenario override; otherwise use selected assessment basis."
+    },
+    {
+      "name": "margin_rate_percent",
+      "type": "NUMERIC(9,4) nullable",
+      "description": "Optional scenario override."
+    },
+    {
+      "name": "included_amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required calculated / confirmed amount included."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "programme_milestones": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "milestone_name",
+      "type": "VARCHAR(160)",
+      "description": "Required."
+    },
+    {
+      "name": "milestone_type",
+      "type": "VARCHAR(40)",
+      "description": "Required design / tender / authority / construction / client_decision / handover / other."
+    },
+    {
+      "name": "baseline_date",
+      "type": "DATE nullable",
+      "description": "Optional baseline."
+    },
+    {
+      "name": "forecast_date",
+      "type": "DATE nullable",
+      "description": "Optional current forecast."
+    },
+    {
+      "name": "actual_date",
+      "type": "DATE nullable",
+      "description": "Optional actual completion."
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "description": "Required not_started / in_progress / complete / at_risk / cancelled."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "record_relationships": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required project scope."
+    },
+    {
+      "name": "from_project_record_id",
+      "type": "UUID FK",
+      "description": "Required source project record; composite FK includes project_id."
+    },
+    {
+      "name": "to_project_record_id",
+      "type": "UUID FK",
+      "description": "Required target project record; composite FK includes project_id."
+    },
+    {
+      "name": "relationship_type",
+      "type": "VARCHAR(40)",
+      "description": "Required controlled code, e.g. relates_to / delay_cost_claimed_as / cost_recovery_link / supports / supersedes / duplicate_of."
+    },
+    {
+      "name": "note",
+      "type": "TEXT nullable",
+      "description": "Optional explanation of why the two records are connected."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required user who created the link."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required system timestamp."
+    }
+  ],
+  "financial_source_lines": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required project scope."
+    },
+    {
+      "name": "project_record_id",
+      "type": "UUID FK",
+      "description": "Required parent project record; must be progress_claim or cost_invoice in the same project."
+    },
+    {
+      "name": "line_number",
+      "type": "INTEGER",
+      "description": "Required; unique within the parent project record."
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR(240)",
+      "description": "Required short description / tax component label."
+    },
+    {
+      "name": "source_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required original component amount as presented in the source."
+    },
+    {
+      "name": "source_tax_basis",
+      "type": "VARCHAR(16)",
+      "description": "Required exclusive / inclusive / no_gst. The component line cannot use mixed or unknown."
+    },
+    {
+      "name": "gst_rate_percent",
+      "type": "NUMERIC(9,4) nullable",
+      "description": "Required where taxable and needed to calculate the GST component; user-confirmed for the source."
+    },
+    {
+      "name": "amount_ex_gst",
+      "type": "NUMERIC(18,2)",
+      "description": "Required confirmed normalised component amount ex-GST."
+    },
+    {
+      "name": "gst_amount",
+      "type": "NUMERIC(18,2)",
+      "description": "Required confirmed GST component; zero for no_gst."
+    },
+    {
+      "name": "currency",
+      "type": "CHAR(3)",
+      "description": "Required; must match the parent source currency."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required."
+    }
+  ],
+  "cost_progress_updates": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required project scope."
+    },
+    {
+      "name": "project_cost_item_id",
+      "type": "UUID FK",
+      "description": "Required cost item in the same project."
+    },
+    {
+      "name": "percentage_complete",
+      "type": "NUMERIC(5,2)",
+      "description": "Required 0.00 to 100.00 inclusive."
+    },
+    {
+      "name": "progress_method",
+      "type": "VARCHAR(24)",
+      "description": "Required manual / percentage / milestone / other_confirmed."
+    },
+    {
+      "name": "effective_date",
+      "type": "DATE",
+      "description": "Required local project date to which the progress update applies."
+    },
+    {
+      "name": "notes",
+      "type": "TEXT nullable",
+      "description": "Optional explanation, evidence reference or milestone context."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required user who recorded the update."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required system timestamp."
+    }
+  ],
+  "project_work_calendars": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required. Stable calendar-version ID."
+    },
+    {
+      "name": "project_id",
+      "type": "UUID FK",
+      "description": "Required. Owning project; project-scoped."
+    },
+    {
+      "name": "calendar_name",
+      "type": "VARCHAR(120)",
+      "description": "Required. Human-readable name, e.g. WA project working calendar."
+    },
+    {
+      "name": "timezone",
+      "type": "VARCHAR(64)",
+      "description": "Required IANA timezone. Defaults to the project timezone; never hard-code a single timezone globally."
+    },
+    {
+      "name": "jurisdiction",
+      "type": "VARCHAR(80)",
+      "description": "Required jurisdiction used to identify the relevant public-holiday context, e.g. state / territory and country."
+    },
+    {
+      "name": "working_weekdays",
+      "type": "SMALLINT[] NOT NULL",
+      "description": "Required ISO-8601 weekday values 1-7 (Monday-Sunday). Proposed default {1,2,3,4,5}. Validate values and non-empty set."
+    },
+    {
+      "name": "version_number",
+      "type": "INTEGER NOT NULL",
+      "description": "Required positive version number, unique within project and calendar_name. Each confirmed change creates a new version."
+    },
+    {
+      "name": "effective_from",
+      "type": "DATE NOT NULL",
+      "description": "Required first date on which this calendar version applies."
+    },
+    {
+      "name": "effective_to",
+      "type": "DATE nullable",
+      "description": "Optional inclusive last effective date; null means no end date currently recorded."
+    },
+    {
+      "name": "is_default",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "description": "Marks the project default calendar. At most one confirmed default calendar may be effective for a project on any given date in the MVP."
+    },
+    {
+      "name": "confirmation_status",
+      "type": "VARCHAR(16) NOT NULL",
+      "description": "suggested / confirmed / rejected / superseded. Only confirmed versions may drive contractual business-day calculations."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK nullable",
+      "description": "Required when confirmation_status=confirmed; user who reviewed and confirmed the calendar version."
+    },
+    {
+      "name": "confirmed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Required when confirmation_status=confirmed."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required practice user who created the calendar version."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. System timestamp."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. Last change timestamp; confirmed versions used in snapshots are immutable."
+    }
+  ],
+  "project_calendar_exceptions": [
+    {
+      "name": "id",
+      "type": "UUID PK",
+      "description": "Required. Stable calendar exception ID."
+    },
+    {
+      "name": "calendar_id",
+      "type": "UUID FK",
+      "description": "Required. Parent project_work_calendars version."
+    },
+    {
+      "name": "exception_date",
+      "type": "DATE NOT NULL",
+      "description": "Required local project date affected by the exception."
+    },
+    {
+      "name": "exception_type",
+      "type": "VARCHAR(30) NOT NULL",
+      "description": "Controlled: public_holiday / project_shutdown / working_day_override."
+    },
+    {
+      "name": "description",
+      "type": "VARCHAR(240)",
+      "description": "Required plain-language description, e.g. WA Labour Day or project Christmas shutdown."
+    },
+    {
+      "name": "source_reference",
+      "type": "TEXT nullable",
+      "description": "Optional reference describing the source or authority for the exception."
+    },
+    {
+      "name": "source_document_id",
+      "type": "UUID FK nullable",
+      "description": "Optional supporting document stored in the project document repository."
+    },
+    {
+      "name": "confirmation_status",
+      "type": "VARCHAR(16) NOT NULL",
+      "description": "suggested / confirmed / rejected. Only confirmed exceptions participate in deadline calculations."
+    },
+    {
+      "name": "confirmed_by",
+      "type": "UUID FK nullable",
+      "description": "Required when confirmation_status=confirmed."
+    },
+    {
+      "name": "confirmed_at",
+      "type": "TIMESTAMPTZ nullable",
+      "description": "Required when confirmation_status=confirmed."
+    },
+    {
+      "name": "created_by",
+      "type": "UUID FK",
+      "description": "Required practice user who entered / imported the exception."
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. System timestamp."
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "description": "Required. Last change timestamp. A confirmed calendar version is not edited after use in a deadline snapshot."
+    }
+  ]
+}

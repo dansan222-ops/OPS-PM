@@ -1,0 +1,298 @@
+[
+  {
+    "id": "GST-01",
+    "input": {
+      "source_amount": "110.00",
+      "tax_basis": "inclusive",
+      "confirmed_rate": "10.0000"
+    },
+    "expected": {
+      "ex_gst": "100.00",
+      "gst": "10.00"
+    }
+  },
+  {
+    "id": "GST-02",
+    "input": {
+      "source_amount": "500.00",
+      "tax_basis": "no_gst"
+    },
+    "expected": {
+      "ex_gst": "500.00",
+      "gst": "0.00"
+    }
+  },
+  {
+    "id": "GST-03",
+    "input": {
+      "source_amount": "500.00",
+      "tax_basis": "unknown"
+    },
+    "expected": {
+      "posting_allowed": false,
+      "review_required": true
+    }
+  },
+  {
+    "id": "RND-01",
+    "input": {
+      "half_cent_boundary": true,
+      "rounding": "ROUND_HALF_UP"
+    },
+    "expected": {
+      "rounding": "ROUND_HALF_UP",
+      "round_once_at_posting_boundary": true
+    }
+  },
+  {
+    "id": "VO-01",
+    "input": {
+      "approved_base": "30000.00",
+      "margin_applies": true,
+      "margin_rate": "5.0000"
+    },
+    "expected": {
+      "margin": "1500.00",
+      "adjustment_ex_gst": "31500.00"
+    }
+  },
+  {
+    "id": "VO-02",
+    "input": {
+      "approved_base": "22000.00",
+      "margin_applies": false,
+      "margin_rate": "0.0000"
+    },
+    "expected": {
+      "margin": "0.00",
+      "adjustment_ex_gst": "22000.00"
+    }
+  },
+  {
+    "id": "VO-03",
+    "input": {
+      "approved_base": "-9000.00",
+      "margin_applies": false
+    },
+    "expected": {
+      "adjustment_ex_gst": "-9000.00"
+    }
+  },
+  {
+    "id": "VO-04",
+    "input": {
+      "decision_approved": true,
+      "trigger_event_present": false
+    },
+    "expected": {
+      "ledger_posting_count": 0
+    }
+  },
+  {
+    "id": "VO-05",
+    "input": {
+      "posting_command_retries": 3,
+      "same_idempotency_key": true
+    },
+    "expected": {
+      "ledger_posting_count": 1
+    }
+  },
+  {
+    "id": "VO-06",
+    "input": {
+      "item_approved_base": "30000.00",
+      "item_assessed_base": "45000.00"
+    },
+    "expected": {
+      "approved_base": "30000.00",
+      "unapproved_balance": "15000.00"
+    }
+  },
+  {
+    "id": "VO-07",
+    "input": {
+      "posted_adjustment": "31500.00",
+      "later_assessed_value_below_posted": true
+    },
+    "expected": {
+      "historical_ledger_unchanged": true,
+      "mismatch_flag": true
+    }
+  },
+  {
+    "id": "EOT-01",
+    "input": {
+      "current_pc": "2027-09-30",
+      "determined_days": "10",
+      "method": "calendar_days",
+      "start_convention": "confirmed"
+    },
+    "expected": {
+      "resulting_pc": "2027-10-10"
+    }
+  },
+  {
+    "id": "EOT-02",
+    "input": {
+      "determined_days": "10",
+      "method": null
+    },
+    "expected": {
+      "automatic_date_allowed": false,
+      "manual_confirmation_required": true
+    }
+  },
+  {
+    "id": "CLAIM-01",
+    "input": {
+      "claim_1_cumulative": "1000000.00",
+      "claim_2_cumulative": "2500000.00"
+    },
+    "expected": {
+      "claim_2_current_period": "1500000.00"
+    }
+  },
+  {
+    "id": "CLAIM-02",
+    "input": {
+      "claim_1_cumulative_gst": "100000.00",
+      "claim_2_cumulative_gst": "250000.00"
+    },
+    "expected": {
+      "claim_2_current_period_gst": "150000.00"
+    }
+  },
+  {
+    "id": "CERT-01",
+    "input": {
+      "current_issued_certificates": [
+        "900000.00",
+        "1400000.00"
+      ]
+    },
+    "expected": {
+      "cumulative_certified": "2300000.00"
+    }
+  },
+  {
+    "id": "CERT-02",
+    "input": {
+      "prior_certificate": "issued",
+      "replacement_certificate": "issued"
+    },
+    "expected": {
+      "prior_status": "superseded",
+      "only_current_version_counted": true,
+      "retention_replaced_atomically": true
+    }
+  },
+  {
+    "id": "RET-01",
+    "input": {
+      "eligible_basis": "250000.00",
+      "rate": "10.0000",
+      "remaining_cap": "12225.00"
+    },
+    "expected": {
+      "withholding": "12225.00"
+    }
+  },
+  {
+    "id": "RET-02",
+    "input": {
+      "held_balance": "1000.00",
+      "release_requested": "1200.00"
+    },
+    "expected": {
+      "release_allowed": false
+    }
+  },
+  {
+    "id": "BUD-01",
+    "input": {
+      "original_budget": "10000000.00",
+      "authorised_revision": "-200000.00"
+    },
+    "expected": {
+      "current_authorised_budget": "9800000.00",
+      "original_budget_remains": "10000000.00"
+    }
+  },
+  {
+    "id": "COST-01",
+    "input": {
+      "commitment": "300000.00",
+      "approved_invoices": "150000.00"
+    },
+    "expected": {
+      "remaining_commitment": "150000.00"
+    }
+  },
+  {
+    "id": "COST-02",
+    "input": {
+      "commitment": "300000.00",
+      "approved_invoices": "330000.00"
+    },
+    "expected": {
+      "actual": "330000.00",
+      "remaining_commitment": "0.00",
+      "overrun_flag": true
+    }
+  },
+  {
+    "id": "COST-03",
+    "input": {
+      "commitment": "150000.00",
+      "committed_forecast_profile_total": "150000.00"
+    },
+    "expected": {
+      "counted_total": "150000.00",
+      "double_counted": false
+    }
+  },
+  {
+    "id": "LOOK-01",
+    "input": {
+      "pending_vo_included_in_scenario": "15750.00"
+    },
+    "expected": {
+      "scenario_exposure": "15750.00",
+      "current_contract_sum_changed": false,
+      "original_budget_changed": false
+    }
+  },
+  {
+    "id": "LOOK-02",
+    "input": {
+      "vo_item_already_posted": "31500.00"
+    },
+    "expected": {
+      "remaining_scenario_exposure": "0.00"
+    }
+  },
+  {
+    "id": "DASH-01",
+    "input": {
+      "cumulative_certified": "9000000.00",
+      "current_contract_sum": "8044500.00"
+    },
+    "expected": {
+      "percentage_over_100": true,
+      "cap_at_100": false
+    }
+  },
+  {
+    "id": "AUD-01",
+    "input": {
+      "posted_adjustment": "31500.00",
+      "correction_required": true
+    },
+    "expected": {
+      "new_signed_entry_required": true,
+      "original_entry_unchanged": true,
+      "audit_event_required": true
+    }
+  }
+]

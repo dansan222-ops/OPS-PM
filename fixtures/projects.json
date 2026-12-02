@@ -1,0 +1,164 @@
+{
+  "fixture_version": "1.0",
+  "notice": "All names and values are synthetic. Amounts ex-GST unless stated. This fixture is for local development and automated tests only.",
+  "practices": [
+    {
+      "code": "OCHRE-DEMO-A",
+      "name": "Ochre Demo Project Services",
+      "timezone": "Australia/Perth",
+      "users": [
+        {
+          "role": "practice_admin",
+          "email": "admin@ochre-demo.test",
+          "name": "Alex Morgan"
+        },
+        {
+          "role": "project_manager",
+          "email": "pm@ochre-demo.test",
+          "name": "Sam Taylor"
+        },
+        {
+          "role": "team_member",
+          "email": "team@ochre-demo.test",
+          "name": "Jordan Lee"
+        }
+      ],
+      "projects": [
+        {
+          "project_number": "OCH-001",
+          "name": "Northbank Community Health Centre Refurbishment",
+          "client": "Northbank Health Authority",
+          "contractor": "Summit Building Group",
+          "contract_type": "AS4000",
+          "original_contract_sum_ex_gst": "8000000.00",
+          "original_contract_gst": "800000.00",
+          "original_project_budget_ex_gst": "10000000.00",
+          "authorised_budget_revision_ex_gst": "-200000.00",
+          "site_possession_date": "2026-10-01",
+          "original_pc_date": "2027-09-30",
+          "approved_eot_days": [
+            10,
+            5
+          ],
+          "expected_current_pc_date": "2027-10-15",
+          "variations": {
+            "submitted_total_ex_gst": "65000.00",
+            "items": [
+              {
+                "description": "Concrete addition",
+                "submitted": "50000.00",
+                "assessed_base": "45000.00",
+                "approved_base": "30000.00",
+                "margin_applies": true,
+                "margin_rate_percent": "5.0000",
+                "posted_adjustment": "31500.00"
+              },
+              {
+                "description": "Electrical change",
+                "submitted": "25000.00",
+                "assessed_base": "22000.00",
+                "approved_base": "22000.00",
+                "margin_applies": false,
+                "margin_rate_percent": "0.0000",
+                "posted_adjustment": "22000.00"
+              },
+              {
+                "description": "Omission",
+                "submitted": "-10000.00",
+                "assessed_base": "-9000.00",
+                "approved_base": "-9000.00",
+                "margin_applies": false,
+                "margin_rate_percent": "0.0000",
+                "posted_adjustment": "-9000.00"
+              }
+            ],
+            "expected_posted_adjustments_ex_gst": "44500.00",
+            "expected_current_contract_sum_ex_gst": "8044500.00"
+          },
+          "pending_lookahead_item": {
+            "assessed_base_ex_gst": "15000.00",
+            "margin_applies": true,
+            "margin_rate_percent": "5.0000",
+            "potential_exposure_ex_gst": "15750.00",
+            "scenario_contract_sum_ex_gst": "8060250.00",
+            "approved_contract_sum_remains": "8044500.00"
+          },
+          "claims": {
+            "claim_1_cumulative_ex_gst": "1000000.00",
+            "claim_2_cumulative_ex_gst": "2500000.00",
+            "claim_2_current_period_ex_gst": "1500000.00",
+            "claim_1_cumulative_gst": "100000.00",
+            "claim_2_cumulative_gst": "250000.00",
+            "claim_2_current_period_gst": "150000.00",
+            "current_issued_certificates_ex_gst": [
+              "900000.00",
+              "1400000.00"
+            ],
+            "cumulative_certified_ex_gst": "2300000.00",
+            "percentage_certified": "28.5910"
+          },
+          "retention_test": {
+            "current_contract_sum_ex_gst": "8044500.00",
+            "cap_rate_percent": "5.0000",
+            "cap_basis": "current_contract_sum",
+            "cap_amount_ex_gst": "402225.00",
+            "prior_held_ex_gst": "390000.00",
+            "eligible_certificate_value_ex_gst": "250000.00",
+            "retention_rate_percent": "10.0000",
+            "retention_withheld_ex_gst": "12225.00",
+            "certificate_gst": "25000.00",
+            "net_payable": "262775.00",
+            "new_held_balance": "402225.00"
+          },
+          "external_cost_test": {
+            "consultant_commitment_ex_gst": "300000.00",
+            "approved_invoice_actual_ex_gst": "150000.00",
+            "remaining_commitment_ex_gst": "150000.00",
+            "uncommitted_forecast_ex_gst": "350000.00"
+          },
+          "actions": [
+            {
+              "title": "Complete assessment of VO-014",
+              "owner": "Sam Taylor",
+              "awaiting_from": null,
+              "deadline_kind": "internal_target",
+              "status": "in_progress"
+            },
+            {
+              "title": "Follow up Principal response to EOT-002",
+              "owner": "Alex Morgan",
+              "awaiting_from": "Northbank Health Authority",
+              "deadline_kind": "contractual",
+              "status": "awaiting_response"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OCHRE-DEMO-B",
+      "name": "Ochre Second Practice (Tenant Isolation Test)",
+      "timezone": "Australia/Perth",
+      "users": [
+        {
+          "role": "practice_admin",
+          "email": "admin@ochre-demo-b.test",
+          "name": "Casey Brown"
+        }
+      ],
+      "projects": [
+        {
+          "project_number": "OCH-B-001",
+          "name": "Riverside Library Upgrade",
+          "client": "Riverside Council",
+          "contractor": "Example Construction Pty Ltd",
+          "contract_type": "AS2124",
+          "original_contract_sum_ex_gst": "2200000.00",
+          "original_project_budget_ex_gst": "3000000.00",
+          "site_possession_date": "2026-11-01",
+          "original_pc_date": "2027-06-30"
+        }
+      ]
+    }
+  ]
+}
